@@ -9,10 +9,9 @@ from flashalpha import FlashAlpha
 
 # Envelope fields the API adds to every response. The tools must drop them.
 ENVELOPE: dict[str, Any] = {
-    "endpoint_version": "test-version",
-    "data_as_of": {"node": "test-node", "equity_feed": "2026-12-07T21:00:00Z"},
+    "build_version": "test-version",
+    "feed_as_of": {"node": "test-node", "equity_feed": "2026-12-07T21:00:00Z"},
 }
-HIDDEN_KEYS = {"endpoint_version", "data_as_of", "archive_as_of", "node"}
 
 SPOT = 600.0
 STRIKES = [float(s) for s in range(580, 621)]  # 41 strikes around spot
@@ -125,13 +124,13 @@ def summary_response() -> dict[str, Any]:
 
 
 def expected_move_response() -> dict[str, Any]:
-    # This endpoint has no envelope in the SDK types; archive_as_of is added
+    # This endpoint has no envelope in the SDK types; replay_as_of is added
     # here to check that it is dropped too.
     return {
         "symbol": "AAPL",
         "underlying_price": 250.0,
         "as_of": "2026-12-07T16:15:00",
-        "archive_as_of": "2026-12-07T16:00:00",
+        "replay_as_of": "2026-12-07T16:00:00",
         "expected_moves": [
             {
                 "expiry": "2026-12-18",
@@ -227,7 +226,7 @@ def find_hidden_keys(value: Any) -> set[str]:
     """Return every hidden key found at any depth."""
     found: set[str] = set()
     if isinstance(value, dict):
-        found |= HIDDEN_KEYS & set(value)
+        found |= {k for k in value if k == "node" or k.endswith(("_as_of", "_version"))}
         for v in value.values():
             found |= find_hidden_keys(v)
     elif isinstance(value, list):

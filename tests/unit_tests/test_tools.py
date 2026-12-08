@@ -354,8 +354,8 @@ def test_descriptions_follow_text_rules(
 def test_clean_response_removes_hidden_keys_at_any_depth() -> None:
     data = {
         "a": 1,
-        "endpoint_version": "x",
-        "rows": [{"b": 2, "node": "n", "inner": {"archive_as_of": "t", "c": 3}}],
-        "data_as_of": {"node": "n"},
+        "build_version": "x",
+        "rows": [{"b": 2, "node": "n", "inner": {"replay_as_of": "t", "c": 3}}],
+        "feed_as_of": {"node": "n"},
     }
     assert clean_response(data) == {"a": 1, "rows": [{"b": 2, "inner": {"c": 3}}]}

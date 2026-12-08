@@ -21,13 +21,12 @@ pytestmark = pytest.mark.skipif(
     reason="FLASHALPHA_API_KEY is not set",
 )
 
-HIDDEN_KEYS = {"endpoint_version", "data_as_of", "archive_as_of", "node"}
 
 
 def _hidden_keys(value: Any) -> set[str]:
     found: set[str] = set()
     if isinstance(value, dict):
-        found |= HIDDEN_KEYS & set(value)
+        found |= {k for k in value if k == "node" or k.endswith(("_as_of", "_version"))}
         for v in value.values():
             found |= _hidden_keys(v)
     elif isinstance(value, list):

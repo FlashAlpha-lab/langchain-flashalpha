@@ -13,8 +13,10 @@ from pydantic import SecretStr
 
 API_KEY_ENV_VAR = "FLASHALPHA_API_KEY"
 
-# Response metadata that is not useful to a model. Removed at any depth.
-_HIDDEN_KEYS = frozenset({"endpoint_version", "data_as_of", "archive_as_of", "node"})
+# Response metadata that is not useful to a model (build versions, feed timestamps,
+# serving host). Removed at any depth.
+def _is_hidden_key(key: str) -> bool:
+    return key == "node" or key.endswith(("_as_of", "_version"))
 
 
 def create_client(
@@ -68,7 +70,7 @@ def call_api(method: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
 def clean_response(value: Any) -> Any:
     """Return a copy of a response with internal metadata keys removed."""
     if isinstance(value, dict):
-        return {k: clean_response(v) for k, v in value.items() if k not in _HIDDEN_KEYS}
+        return {k: clean_response(v) for k, v in value.items() if not _is_hidden_key(k)}
     if isinstance(value, list):
         return [clean_response(v) for v in value]
     return value
