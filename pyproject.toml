@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-flashalpha"
+version = "0.1.0"
+description = "LangChain tools for the FlashAlpha options analytics API: GEX, DEX, VEX and CHEX by strike, key levels, expected move, 0DTE, volatility, max pain and a screener."
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+authors = [{ name = "FlashAlpha" }]
+requires-python = ">=3.10,<4.0"
+keywords = [
+    "langchain",
+    "agents",
+    "tools",
+    "options",
+    "gamma exposure",
+    "gex",
+    "options analytics",
+    "0dte",
+    "max pain",
+    "expected move",
+    "implied volatility",
+    "flashalpha",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "langchain-core>=1.0.0,<2.0.0",
+    "flashalpha>=1.5.0,<2.0.0",
+]
+
+[project.urls]
+Homepage = "https://flashalpha.com"
+Documentation = "https://flashalpha.com/docs"
+Repository = "https://github.com/FlashAlpha-lab/langchain-flashalpha"
+Issues = "https://github.com/FlashAlpha-lab/langchain-flashalpha/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=8.0.0,<10.0.0",
+    "pytest-asyncio>=0.23.0,<2.0.0",
+    "pytest-socket>=0.7.0,<1.0.0",
+    "langchain-tests==1.2.0",
+]
+test_integration = []
+lint = ["ruff>=0.13.1,<1.0.0"]
+typing = ["mypy>=1.10.0,<3.0.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_flashalpha"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/langchain_flashalpha",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.mypy]
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["flashalpha", "flashalpha.*"]
+ignore_missing_imports = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "D", "UP", "B", "RUF", "S", "T20", "TID"]
+ignore = ["D100", "D104", "D105", "D107", "D203", "D213", "RUF012"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.extend-per-file-ignores]
+"tests/**/*.py" = ["S101", "D", "T20"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config --durations=5"
+markers = [
+    "compile: mark placeholder test used to compile integration tests without running them",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
