@@ -12,7 +12,7 @@ The tools are read-only and wrap the official
 ## Installation
 
 ```bash
-pip install -U langchain-flashalpha
+pip install -U "git+https://github.com/FlashAlpha-lab/langchain-flashalpha.git"
 ```
 
 ## Credentials
