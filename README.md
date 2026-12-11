@@ -1,6 +1,6 @@
 # langchain-flashalpha
 
-LangChain tools for the [FlashAlpha](https://flashalpha.com) options analytics API.
+LangChain tools for the [FlashAlpha](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=intro) options analytics API.
 They give an agent options dealer positioning for US stocks, ETFs and indexes:
 GEX, DEX, VEX and CHEX by strike, key levels (call wall, put wall, gamma flip),
 max pain, expected move, 0DTE analytics, volatility and a screener. Every call
@@ -17,7 +17,7 @@ pip install -U langchain-flashalpha
 
 ## Credentials
 
-Get an API key at [flashalpha.com](https://flashalpha.com), then set it as an
+Get an API key at [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=credentials), then set it as an
 environment variable:
 
 ```bash
@@ -32,11 +32,35 @@ You can also pass the key to a tool or the toolkit: `FlashAlphaToolkit(api_key="
 from langchain_flashalpha import FlashAlphaKeyLevelsTool
 
 tool = FlashAlphaKeyLevelsTool()
-print(tool.invoke({"symbol": "SPY"}))
+print(tool.invoke({"symbol": "AAPL"}))
 ```
 
 The result is compact JSON with the current price, gamma flip, call wall, put
 wall and the other key levels.
+
+> Sample response, trimmed. Values are illustrative, not market data. Your key returns live numbers in the same shape.
+
+```json
+{
+  "symbol": "AAPL",
+  "underlying_price": 250.0,
+  "as_of": "2026-12-11T15:30:00Z",
+  "levels": {
+    "gamma_flip": 246.5,
+    "gamma_flip_status": "available",
+    "max_positive_gamma": 255.0,
+    "max_negative_gamma": 240.0,
+    "call_wall": 260.0,
+    "put_wall": 240.0,
+    "highest_oi_strike": 250.0,
+    "zero_dte_magnet": 250.0
+  }
+}
+```
+
+The tool returns this on one line; it is formatted here for reading. Build
+versions and feed timestamps are removed before the model sees the result.
+AAPL works on a Free key. ETFs such as SPY need the Basic plan or higher.
 
 ## Use with an agent
 
@@ -118,7 +142,7 @@ screener.invoke(
 ```
 
 Operators: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `between`, `in`, `is_null`,
-`is_not_null`. See the [screener reference](https://flashalpha.com/docs/lab-api-screener)
+`is_not_null`. See the [screener reference](https://flashalpha.com/docs/lab-api-screener?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=tools)
 for every field.
 
 ## Output
@@ -155,8 +179,8 @@ The unit tests include the LangChain standard tests from `langchain-tests`
 
 ## Links
 
-- FlashAlpha: [flashalpha.com](https://flashalpha.com)
-- API documentation: [flashalpha.com/docs](https://flashalpha.com/docs)
+- FlashAlpha: [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=links)
+- API documentation: [flashalpha.com/docs](https://flashalpha.com/docs?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=links)
 - Python SDK: [flashalpha on PyPI](https://pypi.org/project/flashalpha/)
 
 ## License
