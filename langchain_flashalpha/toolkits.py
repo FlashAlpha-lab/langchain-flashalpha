@@ -39,7 +39,7 @@ class FlashAlphaToolkit(BaseToolkit):
 
     Setup:
         ```bash
-        pip install -U langchain-flashalpha
+        pip install -U "git+https://github.com/FlashAlpha-lab/langchain-flashalpha.git"
         export FLASHALPHA_API_KEY="your-api-key"
         ```
 
