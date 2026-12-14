@@ -53,14 +53,15 @@ wall and the other key levels.
     "call_wall": 260.0,
     "put_wall": 240.0,
     "highest_oi_strike": 250.0,
-    "zero_dte_magnet": 250.0
+    "zero_dte_magnet": null
   }
 }
 ```
 
 The tool returns this on one line; it is formatted here for reading. Build
 versions and feed timestamps are removed before the model sees the result.
-AAPL works on a Free key. ETFs such as SPY need the Basic plan or higher.
+AAPL works on a Free key. ETFs such as SPY need the Basic plan or higher, and
+`zero_dte_magnet` is filled from the Growth plan up.
 
 ## Use with an agent
 
@@ -180,7 +181,7 @@ The unit tests include the LangChain standard tests from `langchain-tests`
 ## Links
 
 - FlashAlpha: [flashalpha.com](https://flashalpha.com/?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=links)
-- API documentation: [flashalpha.com/docs](https://flashalpha.com/docs?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=links)
+- API documentation: [flashalpha.com/docs](https://flashalpha.com/docs/lab-api-overview?utm_source=github&utm_medium=readme&utm_campaign=repo-langchain-flashalpha&utm_content=links)
 - Python SDK: [flashalpha on PyPI](https://pypi.org/project/flashalpha/)
 
 ## License
